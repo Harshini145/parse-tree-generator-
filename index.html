@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parse Tree Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<header>
+    <div class="header-inner">
+        <span class="logo">&#123;PT&#125;</span>
+        <h1>Parse Tree Generator</h1>
+        <span class="badge">LL(1) · AST · LR Removal</span>
+    </div>
+</header>
+
+<main>
+
+    <div class="panel">
+        <div class="panel-label">01 — Grammar</div>
+        <textarea id="grammar" spellcheck="false" placeholder="E -> E + T | T
+T -> T * F | F
+F -> id"></textarea>
+        <div class="grammar-actions">
+            <button class="btn-secondary" onclick="removeLR()">
+                <span class="btn-icon">⚙</span> Remove Left Recursion
+            </button>
+            <button class="btn-secondary btn-ff" onclick="showFirstFollow()">
+                <span class="btn-icon">∑</span> FIRST / FOLLOW
+            </button>
+            <button class="btn-ghost" onclick="loadExample()">Load Example</button>
+        </div>
+        <div id="lrMessage" class="lr-message" style="display:none;"></div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-label">02 — Input String</div>
+        <input type="text" id="inputString" placeholder="id + id * id" spellcheck="false">
+        <button class="btn-primary" onclick="generateTree()">
+            <span class="btn-icon">▶</span> Generate Parse Tree
+        </button>
+    </div>
+
+    <div id="resultBar" class="result-bar" style="display:none;">
+        <span id="resultIcon"></span>
+        <span id="result"></span>
+        <button id="astBtn" style="display:none;" onclick="showAST()" class="btn-ast">Show AST →</button>
+        <button id="parseBtn" style="display:none;" onclick="showParseTree()" class="btn-ast btn-parse">Show Parse Tree →</button>
+    </div>
+
+</main>
+
+<section id="ffSection" style="display:none;">
+    <div class="ff-header">
+        <span class="tree-label">FIRST &amp; FOLLOW Sets</span>
+        <button class="btn-ghost" onclick="hideFF()">✕ Close</button>
+    </div>
+    <div id="ffTable"></div>
+</section>
+
+<section id="treeSection" style="display:none;">
+    <div class="tree-header">
+        <span id="treeLabel" class="tree-label">Parse Tree</span>
+        <div class="tree-controls">
+            <button class="btn-icon-only" onclick="zoomIn()" title="Zoom In">+</button>
+            <button class="btn-icon-only" onclick="zoomOut()" title="Zoom Out">−</button>
+            <button class="btn-icon-only" onclick="resetZoom()" title="Reset">⟳</button>
+        </div>
+    </div>
+    <div id="tree"></div>
+</section>
+
+<script src="grammar.js"></script>
+<script src="firstfollow.js"></script>
+<script src="parser.js"></script>
+<script src="tree.js"></script>
+</body>
+</html>

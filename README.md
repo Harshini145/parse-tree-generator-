@@ -85,7 +85,7 @@ parse-tree-generator/
 ## 🚀 Getting Started
 ```bash
 1️⃣ Clone Repository
-git clone https://github.com/Lakshyabhatt/Parse-Tree-Generator.git
+git clone https://github.com/Harshini145/parse-tree-generator-.git
 
 2️⃣ Navigate to Folder
 cd Parse-Tree-Generator
